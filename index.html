@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى منة .. كل سنة وإنتي قلبي ❤️</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Canvas Confetti for the Finale Surprise -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        burgundy: {
+                            950: '#1a0308',
+                            900: '#3d0713',
+                            800: '#5a0b1d',
+                            700: '#700f25',
+                            600: '#8a1630',
+                        },
+                        obsidian: {
+                            950: '#050203',
+                            900: '#0d0608',
+                            800: '#170c0f',
+                            700: '#241317',
+                        },
+                        rosegold: {
+                            light: '#F4DFD5',
+                            DEFAULT: '#E5C1B0',
+                            dark: '#C69784',
+                        },
+                        champagne: {
+                            DEFAULT: '#d4af37',
+                            light: '#F3E5AB',
+                            dark: '#AA8220',
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d0608;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(90, 11, 29, 0.42) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(61, 7, 19, 0.48) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
+            color: #F4DFD5;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Elegant Subtle Tiger/Leopard Print Border */
+        .tiger-border-top {
+            height: 6px;
+            width: 100%;
+            background:
+                radial-gradient(ellipse at 15% 50%, #d4af37 0%, #8A621A 35%, transparent 40%),
+                radial-gradient(ellipse at 45% 20%, #0d0608 0%, #0d0608 30%, #C69784 32%, transparent 38%),
+                radial-gradient(ellipse at 75% 70%, #d4af37 0%, #5a0b1d 40%, transparent 45%),
+                linear-gradient(90deg, #0d0608 0%, #3d0713 25%, #5a0b1d 50%, #3d0713 75%, #0d0608 100%);
+            background-size: 60px 100%, 75px 100%, 90px 100%, 100% 100%;
+        }
+
+        /* Luxury Frame with Subtle Tiger/Gold Edge */
+        .tiger-accent-frame {
+            position: relative;
+            background: linear-gradient(145deg, #170c0f, #2b070e);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), inset 0 0 28px rgba(90, 11, 29, 0.3);
+        }
+
+        .tiger-accent-frame::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1.5px;
+            background: repeating-linear-gradient(
+                135deg,
+                rgba(212, 175, 55, 0.5) 0px,
+                rgba(212, 175, 55, 0.5) 8px,
+                rgba(13, 6, 8, 0.9) 8px,
+                rgba(13, 6, 8, 0.9) 14px,
+                rgba(90, 11, 29, 0.85) 14px,
+                rgba(90, 11, 29, 0.85) 20px
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.55;
+        }
+
+        /* Falling Rose Petals */
+        .petals-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            border-radius: 150% 0 150% 0;
+            background: linear-gradient(135deg, #8a1630 0%, #5a0b1d 60%, #2b070e 100%);
+            box-shadow: 0 2px 10px rgba(138, 22, 48, 0.4);
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.75; }
+            90% { opacity: 0.55; }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(40px);
+                opacity: 0;
+            }
+        }
+
+        /* Golden Shimmer Text */
+        .gold-shimmer {
+            background: linear-gradient(90deg, #E5C1B0 0%, #d4af37 30%, #F3E5AB 50%, #d4af37 70%, #E5C1B0 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to { background-position: 200% center; }
+        }
+
+        /* Floating Animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Subtle Glow Button */
+        .glow-btn {
+            box-shadow: 0 0 24px rgba(90, 11, 29, 0.7), 0 0 10px rgba(212, 175, 55, 0.35);
+            transition: all 0.3s ease;
+        }
+        .glow-btn:hover {
+            box-shadow: 0 0 36px rgba(138, 22, 48, 0.9), 0 0 18px rgba(212, 175, 55, 0.55);
+            transform: translateY(-2px);
+        }
+
+        /* Equalizer Bars */
+        .eq-bar {
+            width: 3.5px;
+            background: linear-gradient(to top, #d4af37, #F3E5AB);
+            border-radius: 999px;
+            height: 6px;
+            transition: height 0.2s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+        .playing .eq-bar:nth-child(2) { animation: eqBounce 0.8s ease-in-out 0.1s infinite alternate; }
+        .playing .eq-bar:nth-child(3) { animation: eqBounce 0.5s ease-in-out 0.2s infinite alternate; }
+        .playing .eq-bar:nth-child(4) { animation: eqBounce 0.7s ease-in-out 0.15s infinite alternate; }
+        .playing .eq-bar:nth-child(5) { animation: eqBounce 0.65s ease-in-out 0.25s infinite alternate; }
+
+        @keyframes eqBounce {
+            0% { height: 5px; opacity: 0.6; }
+            100% { height: 22px; opacity: 1; }
+        }
+
+        /* Custom Music Slider */
+        input[type="range"].music-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(244, 223, 213, 0.18);
+            height: 5px;
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].music-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: 2px solid #F3E5AB;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+            cursor: pointer;
+        }
+
+        /* Smooth Love Letter Reveal */
+        .letter-reveal {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.9s ease, opacity 0.7s ease, margin-top 0.5s ease;
+        }
+        .letter-reveal.open {
+            max-height: 1000px;
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1000px;
+            height: 225px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .flip-card-front {
+            background: linear-gradient(145deg, #2b070e 0%, #170c0f 100%);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        }
+        .flip-card-back {
+            background: linear-gradient(145deg, #3d0713 0%, #5a0b1d 100%);
+            border: 1px solid rgba(229, 193, 176, 0.55);
+            transform: rotateY(180deg);
+            box-shadow: 0 14px 32px rgba(90, 11, 29, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-burgundy-700 selection:text-rosegold-light">
+
+    <!-- Top Tiger/Gold Accent Strip -->
+    <div class="tiger-border-top fixed top-0 left-0 z-50"></div>
+
+    <!-- Animated Falling Rose Petals -->
+    <div id="petalsContainer" class="petals-container" aria-hidden="true"></div>
+
+    <!-- Main Page Wrapper -->
+    <div class="relative z-10 min-h-screen flex flex-col">
+
+        <!-- Header -->
+        <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-burgundy-800 border border-champagne/50 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-heart text-champagne text-sm animate-pulse"></i>
+                </div>
+                <span class="font-amiri text-xl text-rosegold font-bold">إلى منة ❤️</span>
+            </div>
+
+            <a href="#song-section" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian-800/90 border border-champagne/40 hover:border-champagne transition shadow-lg backdrop-blur-md text-xs sm:text-sm text-rosegold-light font-semibold">
+                <i class="fa-solid fa-music text-champagne"></i>
+                <span>أغنيتنا</span>
+            </a>
+        </header>
+
+        <!-- 1. HERO SECTION -->
+        <section class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24 text-center flex flex-col items-center">
+            <div class="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy-900/90 border border-champagne/40 shadow-inner animate-float">
+                <i class="fa-solid fa-spa text-rosegold text-xs"></i>
+                <span class="text-xs sm:text-sm text-rosegold-light font-medium">مخصوص عشانك يا أحلى حاجة في حياتي</span>
+            </div>
+
+            <h1 class="font-amiri text-4xl sm:text-6xl font-bold gold-shimmer leading-snug mb-5">
+                إلى منة .. كل سنة وإنتي قلبي ❤️
+            </h1>
+
+            <p class="max-w-2xl text-sm sm:text-lg text-rosegold/90 leading-relaxed mb-8">
+                المكان الصغير ده عملتهولك مخصوص بأكتر ألوان وتفاصيل بتحبيها.. عشان كل ما تفتحيه تفتكري قد إيه إنتي غالية على قلبي وإن وجودك هو أحلى نعمة في حياتي.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#letter-section" class="glow-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-burgundy-800 border border-champagne text-rosegold-light font-semibold text-sm sm:text-base">
+                    <i class="fa-regular fa-envelope-open text-champagne"></i>
+                    <span>اقرأي رسالتي</span>
+                </a>
+                <a href="#gallery-section" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-obsidian-800/90 hover:bg-obsidian-700 border border-rosegold/40 text-rosegold-light font-semibold text-sm sm:text-base transition">
+                    <i class="fa-regular fa-images text-rosegold"></i>
+                    <span>ألبوم ذكرياتنا</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. COMPACT SPOTIFY-STYLE AUDIO PLAYER (Local MP3) -->
+        <section id="song-section" class="w-full max-w-xl mx-auto px-4 sm:px-6 mb-20">
+            <div class="tiger-accent-frame rounded-3xl p-5 sm:p-6">
+                <audio id="localAudio" src="song.mp3" preload="metadata"></audio>
+
+                <div class="flex items-center gap-4 mb-5">
+                    <div class="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-burgundy-700 to-obsidian-950 border border-champagne/60 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-music text-2xl text-champagne"></i>
+                    </div>
+                    <div class="flex-1 min-w-0 text-right">
+                        <h2 class="font-amiri text-xl sm:text-2xl font-bold gold-shimmer truncate">يا مكسب عمري إني قابلتك</h2>
+                        <p class="text-xs sm:text-sm text-rosegold/75 truncate">تامر عاشور • إهداء إلى منة</p>
+                        <p id="audioStatusText" class="text-[11px] text-champagne/80 mt-0.5 truncate">جاهز للتشغيل (song.mp3)</p>
+                    </div>
+                    <div id="eqContainer" class="flex items-end gap-1 h-7 px-1 shrink-0" aria-hidden="true">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="mb-4">
+                    <input id="progressSlider" type="range" min="0" max="100" value="0" class="music-slider w-full" aria-label="تقدم الأغنية">
+                    <div class="flex items-center justify-between text-[11px] text-rosegold/70 mt-1.5 font-mono">
+                        <span id="currentTimeEl">0:00</span>
+                        <span id="totalTimeEl">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <button id="playPauseBtn" type="button" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-champagne to-champagne-dark text-obsidian-950 font-bold text-sm shadow-lg hover:scale-[1.03] transition cursor-pointer">
+                        <i id="playPauseIcon" class="fa-solid fa-play"></i>
+                        <span id="playPauseLabel">تشغيل الأغنية</span>
+                    </button>
+
+                    <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-obsidian-800/90 hover:bg-obsidian-700 border border-champagne/30 text-xs text-rosegold-light/90 cursor-pointer transition">
+                        <i class="fa-solid fa-folder-open text-champagne text-[11px]"></i>
+                        <span>اختار ملف MP3 للتجربة</span>
+                        <input id="audioFileInput" type="file" accept="audio/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. INTERACTIVE LOVE LETTER -->
+        <section id="letter-section" class="w-full max-w-3xl mx-auto px-4 sm:px-6 mb-20">
+            <div class="tiger-accent-frame rounded-3xl p-6 sm:p-10 text-center">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-burgundy-800 border border-champagne/50 flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-envelope-open-text text-champagne text-xl"></i>
+                </div>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold gold-shimmer mb-2">رسالة من قلبي ليكي</h2>
+                <p class="text-xs sm:text-sm text-rosegold/75 mb-6">دوسي على الزرار عشان تفتحي الظرف وتقرأي كلامي ❤️</p>
+
+                <button id="openLetterBtn" type="button" class="glow-btn inline-flex items-center gap-2 px-7 py-3 rounded-full bg-burgundy-800 hover:bg-burgundy-700 border border-champagne/70 text-rosegold-light font-semibold text-sm sm:text-base cursor-pointer">
+                    <i class="fa-solid fa-heart text-champagne"></i>
+                    <span id="openLetterBtnText">افتحي الرسالة</span>
+                </button>
+
+                <div id="letterContent" class="letter-reveal">
+                    <div class="p-6 sm:p-8 rounded-2xl bg-obsidian-900/90 border border-champagne/35 text-right space-y-4 shadow-inner">
+                        <p class="font-amiri text-2xl text-champagne font-bold">حبيبتي منة،</p>
+                        <p class="text-sm sm:text-base leading-loose text-rosegold-light/95">
+                            من يوم ما دخلتي حياتي وكل حاجة فيها بقى ليها طعم تاني ولون تاني. إنتي مش بس خطيبتي، إنتي صاحبتي وسندي وأحلى صدفة حصلتلي في الدنيا.
+                        </p>
+                        <p class="text-sm sm:text-base leading-loose text-rosegold-light/95">
+                            بحب تفاصيلك، ضحكتك، طيبتك، وحتى ذوقك المميز في كل حاجة. ربنا يخليكي ليا ويديمك نعمة في حياتي، وإن شاء الله العمر كله نفضل سوا ونبني أحلى ذكريات في الدنيا.
+                        </p>
+                        <p class="font-amiri text-xl text-rosegold pt-2 text-left">
+                            بحبك دايماً وأبداً ❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE 3D FLIP CARDS — "ليه بحبك؟" -->
+        <section id="why-love-you" class="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-20">
+            <div class="text-center mb-10">
+                <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-shimmer mb-2">ليه بحبك؟</h2>
+                <p class="text-sm sm:text-base text-rosegold/80">دوسي على أي كارت عشان يتقلب وتشوفي السبب ✨</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-xs text-champagne/80 font-semibold mb-2">01</span>
+                            <div class="w-14 h-14 rounded-full bg-burgundy-800 border border-champagne/40 flex items-center justify-center mb-3">
+                                <i class="fa-regular fa-face-smile-beam text-2xl text-rosegold"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-rosegold-light">ضحكتك</h3>
+                            <span class="mt-2 text-xs text-rosegold/60"><i class="fa-solid fa-rotate ml-1"></i> دوسي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-heart text-champagne text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light">
+                                ضحكتك لوحدها كفيلة تصلحلي مزاجي لو يومي كله مقلوب.. إنتي حرفياً مصدر الطاقة الحلوة في حياتي.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-xs text-champagne/80 font-semibold mb-2">02</span>
+                            <div class="w-14 h-14 rounded-full bg-burgundy-800 border border-champagne/40 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-hand-holding-heart text-2xl text-rosegold"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-rosegold-light">قلبك الطيب</h3>
+                            <span class="mt-2 text-xs text-rosegold/60"><i class="fa-solid fa-rotate ml-1"></i> دوسي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-heart text-champagne text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light">
+                                نقاء قلبك وحنيتك واهتمامك بأدق التفاصيل بيخلوني أقع في حبك كل يوم من جديد أكتر من الأول.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-xs text-champagne/80 font-semibold mb-2">03</span>
+                            <div class="w-14 h-14 rounded-full bg-burgundy-800 border border-champagne/40 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-gem text-2xl text-champagne"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-rosegold-light">ذوقك الراقي</h3>
+                            <span class="mt-2 text-xs text-rosegold/60"><i class="fa-solid fa-rotate ml-1"></i> دوسي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-crown text-champagne text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light">
+                                ذوقك في كل حاجة يجنن.. من حبك للبورغاندي والأسود والورد، لحد التايجر اللي إنتي دايماً منورة بيه!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-xs text-champagne/80 font-semibold mb-2">04</span>
+                            <div class="w-14 h-14 rounded-full bg-burgundy-800 border border-champagne/40 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-shield-heart text-2xl text-rosegold"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-rosegold-light">دعمك ليا</h3>
+                            <span class="mt-2 text-xs text-rosegold/60"><i class="fa-solid fa-rotate ml-1"></i> دوسي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-star text-champagne text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light">
+                                وقفتك جنبي وتشجيعك ليا في كل خطوة بيحسسوني إني أقدر أحقق أي حاجة في الدنيا طول ما إنتي معايا.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-xs text-champagne/80 font-semibold mb-2">05</span>
+                            <div class="w-14 h-14 rounded-full bg-burgundy-800 border border-champagne/40 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-calendar-heart text-2xl text-rosegold"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-rosegold-light">أيامنا سوا</h3>
+                            <span class="mt-2 text-xs text-rosegold/60"><i class="fa-solid fa-rotate ml-1"></i> دوسي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-infinity text-champagne text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light">
+                                أي خروجة أو مكالمة أو حتى سكوت معاكي ليه طعم تاني.. ربنا يديم لمتنا ويزيد أيامنا الحلوة سوا.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="text-xs text-champagne/80 font-semibold mb-2">06</span>
+                            <div class="w-14 h-14 rounded-full bg-burgundy-800 border border-champagne/40 flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-sparkles text-2xl text-rosegold"></i>
+                            </div>
+                            <h3 class="font-amiri text-2xl font-bold text-rosegold-light">تفاصيلك</h3>
+                            <span class="mt-2 text-xs text-rosegold/60"><i class="fa-solid fa-rotate ml-1"></i> دوسي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-spa text-champagne text-xl mb-3"></i>
+                            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light">
+                                بحب طريقتك، كلامك، ووجودك اللي بيدي لكل مكان بهجة.. إنتي مش شبه حد، إنتي استثناء جميل في حياتي.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE PHOTO GALLERY -->
+        <section id="gallery-section" class="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-20">
+            <div class="text-center mb-10">
+                <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-shimmer mb-2">ألبوم ذكرياتنا</h2>
+                <p class="text-sm sm:text-base text-rosegold/80">دوس على أي برواز عشان ترفع صوركم الحقيقية من موبايلك أو جهازك 📸</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Frame 1 -->
+                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
+                        <img id="preview-1" src="https://placehold.co/400x500/3d0713/E5C1B0?text=صورة+1" alt="ذكرى 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
+                            <span class="text-xs font-semibold">اختار صورة</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-1')">
+                        </label>
+                    </div>
+                    <p class="text-center font-amiri text-lg text-rosegold-light">أول صورة لينا سوا ❤️</p>
+                    <p class="text-center text-xs text-rosegold/60 mt-0.5">أحلى بداية في الدنيا</p>
+                </div>
+
+                <!-- Frame 2 -->
+                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
+                        <img id="preview-2" src="https://placehold.co/400x500/170c0f/d4af37?text=صورة+2" alt="ذكرى 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
+                            <span class="text-xs font-semibold">اختار صورة</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-2')">
+                        </label>
+                    </div>
+                    <p class="text-center font-amiri text-lg text-rosegold-light">ضحكتك اللي بحبها ✨</p>
+                    <p class="text-center text-xs text-rosegold/60 mt-0.5">منورة كل الصور</p>
+                </div>
+
+                <!-- Frame 3 -->
+                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
+                        <img id="preview-3" src="https://placehold.co/400x500/5a0b1d/F4DFD5?text=صورة+3" alt="ذكرى 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
+                            <span class="text-xs font-semibold">اختار صورة</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-3')">
+                        </label>
+                    </div>
+                    <p class="text-center font-amiri text-lg text-rosegold-light">يومنا المميز 🌹</p>
+                    <p class="text-center text-xs text-rosegold/60 mt-0.5">عمرنا ما هننساه</p>
+                </div>
+
+                <!-- Frame 4 -->
+                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
+                        <img id="preview-4" src="https://placehold.co/400x500/3d0713/d4af37?text=صورة+4" alt="ذكرى 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
+                            <span class="text-xs font-semibold">اختار صورة</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-4')">
+                        </label>
+                    </div>
+                    <p class="text-center font-amiri text-lg text-rosegold-light">ومستنين باقي العمر 💍</p>
+                    <p class="text-center text-xs text-rosegold/60 mt-0.5">دايماً سوا إن شاء الله</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SURPRISE FINALE BUTTON -->
+        <section class="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-20 text-center">
+            <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-burgundy-900/70 to-obsidian-900/95 border border-champagne/40 shadow-2xl">
+                <i class="fa-solid fa-gift text-3xl text-champagne mb-4"></i>
+                <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-rosegold-light mb-2">مفاجأة صغيرة</h2>
+                <p class="text-sm sm:text-base text-rosegold/80 mb-7">قبل ما تخرجي، في حاجة أخيرة عايز أقولهالك..</p>
+
+                <button id="surpriseBtn" type="button" class="glow-btn px-10 py-4 rounded-full bg-gradient-to-r from-burgundy-800 via-burgundy-700 to-burgundy-800 border-2 border-champagne text-rosegold-light font-bold text-lg cursor-pointer">
+                    مفاجأة ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-auto w-full text-center py-6 border-t border-burgundy-900/80 text-xs sm:text-sm text-rosegold/60">
+            صُنع بكل حب لـ <span class="text-champagne font-semibold">منة</span> ❤️
+        </footer>
+    </div>
+
+    <!-- SURPRISE MODAL -->
+    <div id="surpriseModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div id="modalBox" class="tiger-accent-frame max-w-md w-full rounded-3xl p-8 text-center transform transition-all duration-300 scale-95 opacity-0">
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-burgundy-800 border-2 border-champagne flex items-center justify-center shadow-lg">
+                <i class="fa-solid fa-heart text-3xl text-rosegold-light animate-pulse"></i>
+            </div>
+            <h3 class="font-amiri text-3xl font-bold gold-shimmer mb-3">وعد مني ليكي يا منة</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-rosegold-light/95 mb-6">
+                أوعدك إني هفضل دايماً أختارك كل يوم، وأفرحك، وأكون سندك وضهرك في كل خطوة. إنتي بجد مكسب عمري إني قابلتك ❤️
+            </p>
+            <button id="closeModalBtn" type="button" class="px-8 py-2.5 rounded-full bg-burgundy-700 hover:bg-burgundy-600 border border-champagne/60 text-rosegold-light font-semibold transition cursor-pointer">
+                ربنا يخليك ليا 💕
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Falling Rose Petals
+        function createPetals() {
+            const container = document.getElementById('petalsContainer');
+            if (!container) return;
+            for (let i = 0; i < 22; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                const size = Math.random() * 14 + 10;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.2}px`;
+                petal.style.left = `${Math.random() * 100}%`;
+                petal.style.animationDuration = `${Math.random() * 8 + 7}s`;
+                petal.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(petal);
+            }
+        }
+
+        // 2. Local MP3 Audio Player
+        const localAudio = document.getElementById('localAudio');
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const playPauseIcon = document.getElementById('playPauseIcon');
+        const playPauseLabel = document.getElementById('playPauseLabel');
+        const eqContainer = document.getElementById('eqContainer');
+        const progressSlider = document.getElementById('progressSlider');
+        const currentTimeEl = document.getElementById('currentTimeEl');
+        const totalTimeEl = document.getElementById('totalTimeEl');
+        const audioFileInput = document.getElementById('audioFileInput');
+        const audioStatusText = document.getElementById('audioStatusText');
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function setPlayingUI(isPlaying) {
+            if (isPlaying) {
+                playPauseIcon.classList.replace('fa-play', 'fa-pause');
+                playPauseLabel.textContent = 'إيقاف مؤقت';
+                eqContainer.classList.add('playing');
+            } else {
+                playPauseIcon.classList.replace('fa-pause', 'fa-play');
+                playPauseLabel.textContent = 'تشغيل الأغنية';
+                eqContainer.classList.remove('playing');
+            }
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (localAudio.paused) {
+                localAudio.play().then(() => {
+                    setPlayingUI(true);
+                    audioStatusText.textContent = 'يتم التشغيل الآن ♪';
+                }).catch(() => {
+                    setPlayingUI(false);
+                    audioStatusText.textContent = 'حط ملف song.mp3 جنب الصفحة أو اختار ملف MP3 للتجربة';
+                });
+            } else {
+                localAudio.pause();
+                setPlayingUI(false);
+                audioStatusText.textContent = 'تم الإيقاف مؤقتاً';
+            }
+        });
+
+        localAudio.addEventListener('ended', () => setPlayingUI(false));
+        localAudio.addEventListener('loadedmetadata', () => {
+            totalTimeEl.textContent = formatTime(localAudio.duration);
+        });
+        localAudio.addEventListener('timeupdate', () => {
+            if (localAudio.duration) {
+                progressSlider.value = (localAudio.currentTime / localAudio.duration) * 100;
+                currentTimeEl.textContent = formatTime(localAudio.currentTime);
+            }
+        });
+        progressSlider.addEventListener('input', () => {
+            if (localAudio.duration) {
+                localAudio.currentTime = (progressSlider.value / 100) * localAudio.duration;
+            }
+        });
+
+        audioFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            localAudio.src = URL.createObjectURL(file);
+            audioStatusText.textContent = `تم تحميل: ${file.name}`;
+            localAudio.play().then(() => setPlayingUI(true)).catch(() => {});
+        });
+
+        // 3. Interactive Love Letter
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const openLetterBtnText = document.getElementById('openLetterBtnText');
+        const letterContent = document.getElementById('letterContent');
+
+        openLetterBtn.addEventListener('click', () => {
+            letterContent.classList.toggle('open');
+            openLetterBtnText.textContent = letterContent.classList.contains('open')
+                ? 'اقفلي الرسالة'
+                : 'افتحي الرسالة';
+        });
+
+        // 4. Client-Side Photo Upload Preview
+        function loadImage(event, imgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById(imgId);
+                if (img) img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // 5. Surprise Confetti & Modal
+        const surpriseBtn = document.getElementById('surpriseBtn');
+        const surpriseModal = document.getElementById('surpriseModal');
+        const modalBox = document.getElementById('modalBox');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function fireConfetti() {
+            const colors = ['#5a0b1d', '#3d0713', '#d4af37', '#E5C1B0', '#F4DFD5'];
+            confetti({ particleCount: 110, spread: 85, origin: { y: 0.6 }, colors });
+            setTimeout(() => {
+                confetti({ particleCount: 65, angle: 60, spread: 60, origin: { x: 0 }, colors });
+                confetti({ particleCount: 65, angle: 120, spread: 60, origin: { x: 1 }, colors });
+            }, 250);
+        }
+
+        surpriseBtn.addEventListener('click', () => {
+            fireConfetti();
+            surpriseModal.classList.remove('hidden');
+            surpriseModal.classList.add('flex');
+            setTimeout(() => {
+                modalBox.classList.remove('scale-95', 'opacity-0');
+                modalBox.classList.add('scale-100', 'opacity-100');
+            }, 40);
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modalBox.classList.remove('scale-100', 'opacity-100');
+            modalBox.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                surpriseModal.classList.add('hidden');
+                surpriseModal.classList.remove('flex');
+            }, 250);
+        });
+
+        window.onload = function() {
+            createPetals();
+        };
+    </script>
+</body>
+</html>
