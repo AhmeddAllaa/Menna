@@ -73,7 +73,6 @@
             overflow-x: hidden;
         }
 
-        /* Elegant Subtle Tiger/Leopard Print Border */
         .tiger-border-top {
             height: 6px;
             width: 100%;
@@ -85,7 +84,6 @@
             background-size: 60px 100%, 75px 100%, 90px 100%, 100% 100%;
         }
 
-        /* Luxury Frame with Subtle Tiger/Gold Edge */
         .tiger-accent-frame {
             position: relative;
             background: linear-gradient(145deg, #170c0f, #2b070e);
@@ -115,7 +113,6 @@
             opacity: 0.55;
         }
 
-        /* Falling Rose Petals */
         .petals-container {
             position: fixed;
             inset: 0;
@@ -135,19 +132,12 @@
         }
 
         @keyframes fall {
-            0% {
-                transform: translateY(-10vh) rotate(0deg) translateX(0);
-                opacity: 0;
-            }
+            0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
             10% { opacity: 0.75; }
             90% { opacity: 0.55; }
-            100% {
-                transform: translateY(110vh) rotate(360deg) translateX(40px);
-                opacity: 0;
-            }
+            100% { transform: translateY(110vh) rotate(360deg) translateX(40px); opacity: 0; }
         }
 
-        /* Golden Shimmer Text */
         .gold-shimmer {
             background: linear-gradient(90deg, #E5C1B0 0%, #d4af37 30%, #F3E5AB 50%, #d4af37 70%, #E5C1B0 100%);
             background-size: 200% auto;
@@ -160,16 +150,12 @@
             to { background-position: 200% center; }
         }
 
-        /* Floating Animation */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
         }
-        .animate-float {
-            animation: floatSlow 4s ease-in-out infinite;
-        }
+        .animate-float { animation: floatSlow 4s ease-in-out infinite; }
 
-        /* Subtle Glow Button */
         .glow-btn {
             box-shadow: 0 0 24px rgba(90, 11, 29, 0.7), 0 0 10px rgba(212, 175, 55, 0.35);
             transition: all 0.3s ease;
@@ -179,7 +165,6 @@
             transform: translateY(-2px);
         }
 
-        /* Equalizer Bars */
         .eq-bar {
             width: 3.5px;
             background: linear-gradient(to top, #d4af37, #F3E5AB);
@@ -198,7 +183,6 @@
             100% { height: 22px; opacity: 1; }
         }
 
-        /* Custom Music Slider */
         input[type="range"].music-slider {
             -webkit-appearance: none;
             appearance: none;
@@ -220,7 +204,6 @@
             cursor: pointer;
         }
 
-        /* Smooth Love Letter Reveal */
         .letter-reveal {
             max-height: 0;
             opacity: 0;
@@ -233,7 +216,6 @@
             margin-top: 1.5rem;
         }
 
-        /* 3D Flip Cards */
         .flip-card {
             perspective: 1000px;
             height: 225px;
@@ -247,9 +229,7 @@
             transition: transform 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             transform-style: preserve-3d;
         }
-        .flip-card.flipped .flip-card-inner {
-            transform: rotateY(180deg);
-        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
         .flip-card-front, .flip-card-back {
             position: absolute;
             inset: 0;
@@ -273,20 +253,49 @@
             transform: rotateY(180deg);
             box-shadow: 0 14px 32px rgba(90, 11, 29, 0.5);
         }
+
+        .menna-lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(10, 4, 6, 0.92);
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+            gap: 12px;
+        }
+        .menna-lightbox.is-open { display: flex; }
+        .menna-lightbox img {
+            max-width: min(92vw, 720px);
+            max-height: 78vh;
+            border-radius: 14px;
+            border: 2px solid #d4af37;
+            object-fit: contain;
+        }
+        .menna-lightbox-close {
+            position: absolute;
+            top: 18px;
+            left: 22px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid #d4af37;
+            background: #5a0b1d;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-burgundy-700 selection:text-rosegold-light">
 
-    <!-- Top Tiger/Gold Accent Strip -->
     <div class="tiger-border-top fixed top-0 left-0 z-50"></div>
-
-    <!-- Animated Falling Rose Petals -->
     <div id="petalsContainer" class="petals-container" aria-hidden="true"></div>
 
-    <!-- Main Page Wrapper -->
     <div class="relative z-10 min-h-screen flex flex-col">
 
-        <!-- Header -->
         <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-3 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-full bg-burgundy-800 border border-champagne/50 flex items-center justify-center shadow-lg">
@@ -328,7 +337,7 @@
             </div>
         </section>
 
-        <!-- 2. COMPACT SPOTIFY-STYLE AUDIO PLAYER (Local MP3) -->
+        <!-- 2. COMPACT SPOTIFY-STYLE AUDIO PLAYER -->
         <section id="song-section" class="w-full max-w-xl mx-auto px-4 sm:px-6 mb-20">
             <div class="tiger-accent-frame rounded-3xl p-5 sm:p-6">
                 <audio id="localAudio" src="song.mp3" preload="metadata"></audio>
@@ -351,7 +360,6 @@
                     </div>
                 </div>
 
-                <!-- Progress Bar -->
                 <div class="mb-4">
                     <input id="progressSlider" type="range" min="0" max="100" value="0" class="music-slider w-full" aria-label="تقدم الأغنية">
                     <div class="flex items-center justify-between text-[11px] text-rosegold/70 mt-1.5 font-mono">
@@ -360,7 +368,6 @@
                     </div>
                 </div>
 
-                <!-- Controls -->
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <button id="playPauseBtn" type="button" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-champagne to-champagne-dark text-obsidian-950 font-bold text-sm shadow-lg hover:scale-[1.03] transition cursor-pointer">
                         <i id="playPauseIcon" class="fa-solid fa-play"></i>
@@ -407,7 +414,7 @@
             </div>
         </section>
 
-        <!-- 4. INTERACTIVE 3D FLIP CARDS — "ليه بحبك؟" -->
+        <!-- 4. INTERACTIVE 3D FLIP CARDS -->
         <section id="why-love-you" class="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-20">
             <div class="text-center mb-10">
                 <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-shimmer mb-2">ليه بحبك؟</h2>
@@ -415,7 +422,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1 -->
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -435,7 +441,6 @@
                     </div>
                 </div>
 
-                <!-- Card 2 -->
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -455,7 +460,6 @@
                     </div>
                 </div>
 
-                <!-- Card 3 -->
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -475,7 +479,6 @@
                     </div>
                 </div>
 
-                <!-- Card 4 -->
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -495,7 +498,6 @@
                     </div>
                 </div>
 
-                <!-- Card 5 -->
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -515,7 +517,6 @@
                     </div>
                 </div>
 
-                <!-- Card 6 -->
                 <div class="flip-card" onclick="this.classList.toggle('flipped')">
                     <div class="flip-card-inner">
                         <div class="flip-card-front">
@@ -537,69 +538,46 @@
             </div>
         </section>
 
-        <!-- 5. INTERACTIVE PHOTO GALLERY -->
+        <!-- 5. PHOTO GALLERY (photo1.jpg - photo4.jpg + Lightbox) -->
         <section id="gallery-section" class="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-20">
             <div class="text-center mb-10">
+                <span class="inline-block px-4 py-1 rounded-full bg-burgundy-900/90 border border-champagne/40 text-xs text-champagne mb-2">ذكرياتنا</span>
                 <h2 class="font-amiri text-3xl sm:text-5xl font-bold gold-shimmer mb-2">ألبوم ذكرياتنا</h2>
-                <p class="text-sm sm:text-base text-rosegold/80">دوس على أي برواز عشان ترفع صوركم الحقيقية من موبايلك أو جهازك 📸</p>
+                <p class="text-sm sm:text-base text-rosegold/80">ارفع صوركم باسم <span class="text-champagne font-mono">photo1.jpg</span> لحد <span class="text-champagne font-mono">photo4.jpg</span> في نفس الفولدر أو المستودع 📸</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Frame 1 -->
-                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
-                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
-                        <img id="preview-1" src="https://placehold.co/400x500/3d0713/E5C1B0?text=صورة+1" alt="ذكرى 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
-                            <span class="text-xs font-semibold">اختار صورة</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-1')">
-                        </label>
+                <figure class="tiger-accent-frame rounded-2xl p-3 flex flex-col cursor-pointer group" onclick="openLightbox('photo1.jpg', 'أول صورة لينا سوا ❤️')">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3">
+                        <img src="photo1.jpg" alt="الصورة الأولى" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x500/3d0713/E5C1B0?text=photo1.jpg';">
                     </div>
-                    <p class="text-center font-amiri text-lg text-rosegold-light">أول صورة لينا سوا ❤️</p>
+                    <figcaption class="text-center font-amiri text-lg text-rosegold-light">أول صورة لينا سوا ❤️</figcaption>
                     <p class="text-center text-xs text-rosegold/60 mt-0.5">أحلى بداية في الدنيا</p>
-                </div>
+                </figure>
 
-                <!-- Frame 2 -->
-                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
-                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
-                        <img id="preview-2" src="https://placehold.co/400x500/170c0f/d4af37?text=صورة+2" alt="ذكرى 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
-                            <span class="text-xs font-semibold">اختار صورة</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-2')">
-                        </label>
+                <figure class="tiger-accent-frame rounded-2xl p-3 flex flex-col cursor-pointer group" onclick="openLightbox('photo2.jpg', 'ضحكتك اللي بحبها ✨')">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3">
+                        <img src="photo2.jpg" alt="الصورة الثانية" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x500/170c0f/d4af37?text=photo2.jpg';">
                     </div>
-                    <p class="text-center font-amiri text-lg text-rosegold-light">ضحكتك اللي بحبها ✨</p>
+                    <figcaption class="text-center font-amiri text-lg text-rosegold-light">ضحكتك اللي بحبها ✨</figcaption>
                     <p class="text-center text-xs text-rosegold/60 mt-0.5">منورة كل الصور</p>
-                </div>
+                </figure>
 
-                <!-- Frame 3 -->
-                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
-                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
-                        <img id="preview-3" src="https://placehold.co/400x500/5a0b1d/F4DFD5?text=صورة+3" alt="ذكرى 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
-                            <span class="text-xs font-semibold">اختار صورة</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-3')">
-                        </label>
+                <figure class="tiger-accent-frame rounded-2xl p-3 flex flex-col cursor-pointer group" onclick="openLightbox('photo3.jpg', 'يومنا المميز 🌹')">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3">
+                        <img src="photo3.jpg" alt="الصورة الثالثة" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x500/5a0b1d/F4DFD5?text=photo3.jpg';">
                     </div>
-                    <p class="text-center font-amiri text-lg text-rosegold-light">يومنا المميز 🌹</p>
+                    <figcaption class="text-center font-amiri text-lg text-rosegold-light">يومنا المميز 🌹</figcaption>
                     <p class="text-center text-xs text-rosegold/60 mt-0.5">عمرنا ما هننساه</p>
-                </div>
+                </figure>
 
-                <!-- Frame 4 -->
-                <div class="tiger-accent-frame rounded-2xl p-3 flex flex-col">
-                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3 group">
-                        <img id="preview-4" src="https://placehold.co/400x500/3d0713/d4af37?text=صورة+4" alt="ذكرى 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                        <label class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center cursor-pointer text-rosegold-light gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-champagne"></i>
-                            <span class="text-xs font-semibold">اختار صورة</span>
-                            <input type="file" accept="image/*" class="hidden" onchange="loadImage(event, 'preview-4')">
-                        </label>
+                <figure class="tiger-accent-frame rounded-2xl p-3 flex flex-col cursor-pointer group" onclick="openLightbox('photo4.jpg', 'ومستنين باقي العمر 💍')">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-obsidian-900 border border-burgundy-700/50 mb-3">
+                        <img src="photo4.jpg" alt="الصورة الرابعة" loading="lazy" class="w-full h-full object-cover transition duration-500 group-hover:scale-105" onerror="this.onerror=null;this.src='https://placehold.co/400x500/3d0713/d4af37?text=photo4.jpg';">
                     </div>
-                    <p class="text-center font-amiri text-lg text-rosegold-light">ومستنين باقي العمر 💍</p>
+                    <figcaption class="text-center font-amiri text-lg text-rosegold-light">ومستنين باقي العمر 💍</figcaption>
                     <p class="text-center text-xs text-rosegold/60 mt-0.5">دايماً سوا إن شاء الله</p>
-                </div>
+                </figure>
             </div>
         </section>
 
@@ -616,10 +594,16 @@
             </div>
         </section>
 
-        <!-- Footer -->
         <footer class="mt-auto w-full text-center py-6 border-t border-burgundy-900/80 text-xs sm:text-sm text-rosegold/60">
             صُنع بكل حب لـ <span class="text-champagne font-semibold">منة</span> ❤️
         </footer>
+    </div>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="mennaLightbox" class="menna-lightbox" onclick="closeLightbox()" aria-hidden="true">
+        <button type="button" class="menna-lightbox-close" onclick="closeLightbox()" aria-label="إغلاق">×</button>
+        <img id="mennaLightboxImg" src="" alt="" onclick="event.stopPropagation()">
+        <p id="mennaLightboxCaption" class="text-champagne-light text-base font-amiri"></p>
     </div>
 
     <!-- SURPRISE MODAL -->
@@ -639,7 +623,6 @@
     </div>
 
     <script>
-        // 1. Falling Rose Petals
         function createPetals() {
             const container = document.getElementById('petalsContainer');
             if (!container) return;
@@ -656,7 +639,6 @@
             }
         }
 
-        // 2. Local MP3 Audio Player
         const localAudio = document.getElementById('localAudio');
         const playPauseBtn = document.getElementById('playPauseBtn');
         const playPauseIcon = document.getElementById('playPauseIcon');
@@ -727,7 +709,6 @@
             localAudio.play().then(() => setPlayingUI(true)).catch(() => {});
         });
 
-        // 3. Interactive Love Letter
         const openLetterBtn = document.getElementById('openLetterBtn');
         const openLetterBtnText = document.getElementById('openLetterBtnText');
         const letterContent = document.getElementById('letterContent');
@@ -739,19 +720,23 @@
                 : 'افتحي الرسالة';
         });
 
-        // 4. Client-Side Photo Upload Preview
-        function loadImage(event, imgId) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = document.getElementById(imgId);
-                if (img) img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+        function openLightbox(src, caption) {
+            const box = document.getElementById('mennaLightbox');
+            const img = document.getElementById('mennaLightboxImg');
+            const cap = document.getElementById('mennaLightboxCaption');
+            img.src = src;
+            img.alt = caption;
+            cap.textContent = caption;
+            box.classList.add('is-open');
+            box.setAttribute('aria-hidden', 'false');
         }
 
-        // 5. Surprise Confetti & Modal
+        function closeLightbox() {
+            const box = document.getElementById('mennaLightbox');
+            box.classList.remove('is-open');
+            box.setAttribute('aria-hidden', 'true');
+        }
+
         const surpriseBtn = document.getElementById('surpriseBtn');
         const surpriseModal = document.getElementById('surpriseModal');
         const modalBox = document.getElementById('modalBox');
